@@ -442,17 +442,18 @@ function showConfetti() {
   burst.className='victory-confetti';
   burst.setAttribute('aria-hidden','true');
   const colors=['#ff7833','#b96aff','#befa80','#f5c94b','#6e9cf4'];
-  for (let i=0;i<100;i++) {
+  const pieces = 240;
+  for (let i=0;i<pieces;i++) {
     const piece=document.createElement('span');
-    piece.style.left=`${i}%`;
+    piece.style.left=`${i/pieces*100}%`;
     piece.style.backgroundColor=colors[i%colors.length];
     piece.style.setProperty('--drift',`${Math.random()*20-10}vw`);
-    piece.style.animationDelay=`${Math.random()*.8}s`;
+    piece.style.animationDelay=`${Math.random()*1.4}s`;
     piece.style.animationDuration=`${2+Math.random()}s`;
     burst.append(piece);
   }
   document.body.append(burst);
-  setTimeout(()=>burst.remove(),4000);
+  setTimeout(()=>burst.remove(),4500);
 }
 try {
   const response=await fetch('/pool.json');
